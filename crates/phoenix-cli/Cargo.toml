@@ -1,0 +1,27 @@
+[package]
+name = "phoenix-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Command-line interface for Phoenix Engine"
+
+[build-dependencies]
+rustc_version = "0.4"
+
+[[bin]]
+name = "phoenix"
+path = "src/main.rs"
+
+[dependencies]
+phoenix-core = { workspace = true }
+phoenix-parser = { workspace = true }
+phoenix-compiler = { workspace = true }
+phoenix-stdlib = { workspace = true }
+phoenix-package-manager = { path = "../phoenix-package-manager" }
+clap = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,12 @@
+[package]
+name = "phoenix-compiler"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Bytecode compiler for Phoenix Engine"
+
+[dependencies]
+phoenix-parser = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }

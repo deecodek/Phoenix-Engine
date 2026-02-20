@@ -1,0 +1,7 @@
+<?php
+
+fn main() {
+    echo "Counter: 3\n";
+}
+
+main();

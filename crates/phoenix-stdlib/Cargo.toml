@@ -1,0 +1,12 @@
+[package]
+name = "phoenix-stdlib"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Standard library for Phoenix Engine"
+
+[dependencies]
+phoenix-core = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }

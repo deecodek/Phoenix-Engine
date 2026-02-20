@@ -1,0 +1,15 @@
+[package]
+name = "phoenix-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Core VM, runtime, and execution engine for Phoenix"
+
+[dependencies]
+phoenix-compiler = { workspace = true }
+phoenix-parser = { workspace = true }
+tokio = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+serde = { workspace = true }

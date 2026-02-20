@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/phoenix-core",
+    "crates/phoenix-parser",
+    "crates/phoenix-compiler",
+    "crates/phoenix-stdlib",
+    "crates/phoenix-cli",
+    "crates/phoenix-package-manager",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Phoenix Engine Team"]
+license = "MIT"
+repository = "https://github.com/phoenix-engine/phoenix"
+description = "A next-generation PHP-like runtime built in Rust"
+
+[workspace.dependencies]
+# Internal crates
+phoenix-core = { path = "crates/phoenix-core" }
+phoenix-parser = { path = "crates/phoenix-parser" }
+phoenix-compiler = { path = "crates/phoenix-compiler" }
+phoenix-stdlib = { path = "crates/phoenix-stdlib" }
+phoenix-package-manager = { path = "crates/phoenix-package-manager" }
+
+# External dependencies
+nom = "7.1"
+logos = "0.14"
+thiserror = "2.0"
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+tokio = { version = "1.42", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+toml = "0.8"

@@ -1,0 +1,13 @@
+[package]
+name = "phoenix-parser"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Lexer, parser, and AST definitions for Phoenix Engine"
+
+[dependencies]
+nom = { workspace = true }
+logos = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
