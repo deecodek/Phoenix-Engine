@@ -1,3 +1,7 @@
-fn main() {
+<?php
+
+function main() {
     echo "test";
 }
+
+main();

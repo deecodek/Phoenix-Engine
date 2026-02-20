@@ -1,6 +1,6 @@
 <?php
 
-fn main() {
+function main() {
     echo "Hello, Phoenix Engine!\n";
 }
 

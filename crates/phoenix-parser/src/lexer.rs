@@ -41,6 +41,7 @@ pub enum TokenKind {
     ElseIf,
     While,
     For,
+    Foreach,
     In,
     Return,
     Class,
@@ -156,6 +157,7 @@ impl std::fmt::Display for TokenKind {
             TokenKind::ElseIf => write!(f, "elseif"),
             TokenKind::While => write!(f, "while"),
             TokenKind::For => write!(f, "for"),
+            TokenKind::Foreach => write!(f, "foreach"),
             TokenKind::In => write!(f, "in"),
             TokenKind::Return => write!(f, "return"),
             TokenKind::Class => write!(f, "class"),
@@ -534,6 +536,7 @@ impl Lexer {
             "elseif" => TokenKind::ElseIf,
             "while" => TokenKind::While,
             "for" => TokenKind::For,
+            "foreach" => TokenKind::Foreach,
             "in" => TokenKind::In,
             "return" => TokenKind::Return,
             "class" => TokenKind::Class,
@@ -628,6 +631,36 @@ impl Lexer {
                         self.slice(),
                         start_pos,
                     ));
+                }
+                
+                Some('<') => {
+                    self.advance();
+                    // Check for PHP opening tag: <?php or <?=
+                    if self.match_char('?') {
+                        if self.match_char('p') && self.match_char('h') && self.match_char('p') {
+                            // Skip <?php, continue lexing
+                            self.skip_whitespace();
+                            self.start = self.current;
+                            continue;
+                        } else {
+                            // Short open tag <?=
+                            self.skip_whitespace();
+                            self.start = self.current;
+                            continue;
+                        }
+                    }
+                    // Handle < operator
+                    if self.match_char('=') {
+                        if self.match_char('>') {
+                            return Ok(Token::new(TokenKind::Spaceship, self.slice(), start_pos));
+                        }
+                        return Ok(Token::new(TokenKind::Le, self.slice(), start_pos));
+                    }
+                    if self.match_char('<') {
+                        // Left shift
+                        return Ok(Token::new(TokenKind::Lt, self.slice(), start_pos));
+                    }
+                    return Ok(Token::new(TokenKind::Lt, self.slice(), start_pos));
                 }
                 
                 Some('+') => {
@@ -901,11 +934,11 @@ mod tests {
     
     #[test]
     fn test_function_declaration() {
-        let source = "fn add(a: int, b: int): int { return a + b; }";
+        let source = "function add(a: int, b: int): int { return a + b; }";
         let mut lexer = Lexer::new(source);
         let tokens = lexer.tokenize().unwrap();
         
-        assert_eq!(tokens[0].kind, TokenKind::Fn);
+        assert_eq!(tokens[0].kind, TokenKind::Function);
         assert_eq!(tokens[1].kind, TokenKind::Identifier("add".to_string()));
     }
 }

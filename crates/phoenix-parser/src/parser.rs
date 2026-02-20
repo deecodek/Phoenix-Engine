@@ -129,6 +129,7 @@ impl Parser {
                 | TokenKind::If
                 | TokenKind::While
                 | TokenKind::For
+                | TokenKind::Foreach
                 | TokenKind::Return
                 | TokenKind::Echo
                 | TokenKind::Let => return,
@@ -164,6 +165,10 @@ impl Parser {
                 // This would be handled differently, but for now treat as regular for
             }
             return Ok(Some(Statement::For(self.parse_for_statement()?)));
+        }
+        
+        if self.match_token(&TokenKind::Foreach) {
+            return Ok(Some(Statement::ForEach(self.parse_foreach_statement()?)));
         }
         
         if self.match_token(&TokenKind::Function) {
@@ -426,6 +431,42 @@ impl Parser {
         })
     }
 
+    fn parse_foreach_statement(&mut self) -> Result<ForEachStatement> {
+        let (start_len, start_line, start_column, _) = self.previous_token_info();
+
+        self.expect(&TokenKind::LParen, "Expected '(' after 'foreach'")?;
+
+        let collection = self.parse_expression()?;
+
+        self.expect(&TokenKind::As, "Expected 'as' in foreach")?;
+
+        let first_var = self.parse_identifier()?;
+
+        let (key, value) = if self.match_token(&TokenKind::DoubleArrow) {
+            let second_var = self.parse_identifier()?;
+            (Some(first_var), second_var)
+        } else {
+            (None, first_var)
+        };
+
+        self.expect(&TokenKind::RParen, "Expected ')' after foreach variables")?;
+
+        let body = self.parse_block_statement()?;
+
+        Ok(ForEachStatement {
+            key,
+            value,
+            collection,
+            body,
+            span: Span::new(
+                start_len,
+                self.previous().lexeme.len(),
+                start_line,
+                start_column,
+            ),
+        })
+    }
+
     fn parse_block_statement(&mut self) -> Result<BlockStatement> {
         let start = self.expect(&TokenKind::LBrace, "Expected '{'")?;
         let start_len = start.lexeme.len();
@@ -657,7 +698,7 @@ impl Parser {
     
     fn parse_class_member(&mut self) -> Result<ClassMember> {
         // Simplified: parse methods and properties
-        if self.match_token(&TokenKind::Fn) {
+        if self.match_token(&TokenKind::Function) {
             return Ok(ClassMember::Method(self.parse_method_declaration()?));
         }
 
